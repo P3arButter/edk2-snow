@@ -1,0 +1,30 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = SnowMmcDxe
+  FILE_GUID                      = 0f3e3c0b-6d5a-4e0f-8d8e-3a2a6d9d1c12
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = SnowMmcEntry
+
+[Sources]
+  SnowMmcDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  EmbeddedPkg/EmbeddedPkg.dec
+  SnowPkg/SnowPkg.dec
+
+[LibraryClasses]
+  TimerLib
+  BaseLib
+  DebugLib
+  IoLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+
+[Protocols]
+  gEfiDevicePathProtocolGuid
+  gEmbeddedMmcHostProtocolGuid
+
+[Depex]
+  TRUE

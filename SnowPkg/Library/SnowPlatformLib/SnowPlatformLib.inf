@@ -1,0 +1,30 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = SnowPlatformLib
+  FILE_GUID                      = 0f3e3c0b-6d5a-4e0f-8d8e-3a2a6d9d1c01
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = ArmPlatformLib
+
+[Sources]
+  SnowPlatformLib.c
+
+[Sources.ARM]
+  SnowHelper.S
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  ArmPkg/ArmPkg.dec
+  ArmPlatformPkg/ArmPlatformPkg.dec
+  SnowPkg/SnowPkg.dec
+
+[LibraryClasses]
+  ArmLib
+  BaseLib
+  BaseMemoryLib
+  IoLib
+  SerialPortLib
+
+[Ppis]
+  gArmMpCoreInfoPpiGuid

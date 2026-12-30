@@ -1,0 +1,22 @@
+/** @file
+  Hardware-reduced: none of the fixed registers of a PC, no PSCI.
+  SPDX-License-Identifier: BSD-2-Clause-Patent
+**/
+#include "SnowAcpi.h"
+
+EFI_ACPI_5_1_FIXED_ACPI_DESCRIPTION_TABLE  Fadt = {
+  .Header               = SNOW_ACPI_HEADER (
+                            EFI_ACPI_5_1_FIXED_ACPI_DESCRIPTION_TABLE_SIGNATURE,
+                            EFI_ACPI_5_1_FIXED_ACPI_DESCRIPTION_TABLE,
+                            EFI_ACPI_5_1_FIXED_ACPI_DESCRIPTION_TABLE_REVISION
+                            ),
+  .PreferredPmProfile   = EFI_ACPI_5_1_PM_PROFILE_MOBILE,
+  .Flags                = EFI_ACPI_5_1_HW_REDUCED_ACPI,
+  .MinorVersion         = EFI_ACPI_5_1_FIXED_ACPI_DESCRIPTION_TABLE_MINOR_REVISION
+};
+
+VOID *
+ReferenceAcpiTable (VOID)
+{
+  return &Fadt;
+}

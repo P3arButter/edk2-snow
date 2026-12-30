@@ -1,0 +1,12 @@
+diff --git a/ArmPlatformPkg/PeilessSec/Arm/ModuleEntryPoint.S b/ArmPlatformPkg/PeilessSec/Arm/ModuleEntryPoint.S
+index 9043d86..52122b4 100644
+--- a/ArmPlatformPkg/PeilessSec/Arm/ModuleEntryPoint.S
++++ b/ArmPlatformPkg/PeilessSec/Arm/ModuleEntryPoint.S
+@@ -91,6 +91,7 @@ _GetStackBase:
+   // Jump to SEC C code
+   //    r0 = UefiMemoryBase
+   //    r1 = StacksBase
++  mov   r2, #0                  // no Transfer List
+   blx   r4
+ 
+ _NeverReturn:

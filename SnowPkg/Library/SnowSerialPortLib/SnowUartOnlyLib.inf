@@ -1,0 +1,21 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = SnowUartOnlyLib
+  FILE_GUID                      = 0f3e3c0b-6d5a-4e0f-8d8e-3a2a6d9d1c05
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = SerialPortLib
+
+[Sources]
+  SnowSerialPortLib.c
+  Font.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  SnowPkg/SnowPkg.dec
+
+[LibraryClasses]
+  IoLib
+
+[BuildOptions]
+  GCC:*_*_*_CC_FLAGS = -DSNOW_UART_ONLY

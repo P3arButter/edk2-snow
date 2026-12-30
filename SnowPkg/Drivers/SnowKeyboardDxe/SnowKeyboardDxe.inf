@@ -1,0 +1,40 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = SnowKeyboardDxe
+  FILE_GUID                      = 0f3e3c0b-6d5a-4e0f-8d8e-3a2a6d9d1c13
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = SnowKeyboardEntry
+
+[Sources]
+  SnowKeyboardDxe.c
+  CrosEc.c
+  CrosEc.h
+  Keymap.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  SnowPkg/SnowPkg.dec
+
+[LibraryClasses]
+  TimerLib
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  IoLib
+  MemoryAllocationLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+
+[Guids]
+  gEfiConsoleInDeviceGuid
+  gEfiEndOfDxeEventGroupGuid
+
+[Protocols]
+  gEfiDevicePathProtocolGuid
+  gEfiSimpleTextInProtocolGuid
+  gEfiSimpleTextInputExProtocolGuid
+
+[Depex]
+  TRUE

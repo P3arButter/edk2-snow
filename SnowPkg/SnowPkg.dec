@@ -1,0 +1,8 @@
+[Defines]
+  DEC_SPECIFICATION              = 0x0001001B
+  PACKAGE_NAME                   = SnowPkg
+  PACKAGE_GUID                   = 7c1d7a0e-3b5e-4d0b-9c43-9b2c0f7a5a10
+  PACKAGE_VERSION                = 0.1
+
+[Includes]
+  Include
